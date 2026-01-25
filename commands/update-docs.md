@@ -1,31 +1,31 @@
-# Update Documentation
+# Update Documentation (Cập Nhật Tài Liệu)
 
-Sync documentation from source-of-truth:
+Đồng bộ tài liệu từ nguồn sự thật (source-of-truth):
 
-1. Read package.json scripts section
-   - Generate scripts reference table
-   - Include descriptions from comments
+1. Đọc phần scripts trong `package.json`
+   - Tạo bảng tham chiếu scripts
+   - Bao gồm mô tả từ các bình luận
 
-2. Read .env.example
-   - Extract all environment variables
-   - Document purpose and format
+2. Đọc `.env.example`
+   - Trích xuất tất cả các biến môi trường
+   - Tài liệu hóa mục đích và định dạng
 
-3. Generate docs/CONTRIB.md with:
-   - Development workflow
-   - Available scripts
-   - Environment setup
-   - Testing procedures
+3. Tạo `docs/CONTRIB.md` với:
+   - Quy trình phát triển
+   - Các script có sẵn
+   - Thiết lập môi trường
+   - Quy trình kiểm thử
 
-4. Generate docs/RUNBOOK.md with:
-   - Deployment procedures
-   - Monitoring and alerts
-   - Common issues and fixes
-   - Rollback procedures
+4. Tạo `docs/RUNBOOK.md` với:
+   - Quy trình triển khai
+   - Giám sát và cảnh báo
+   - Các vấn đề phổ biến và cách khắc phục
+   - Quy trình rollback
 
-5. Identify obsolete documentation:
-   - Find docs not modified in 90+ days
-   - List for manual review
+5. Xác định tài liệu lỗi thời:
+   - Tìm các tài liệu không được sửa đổi trong 90+ ngày
+   - Liệt kê để đánh giá thủ công
 
-6. Show diff summary
+6. Hiển thị tóm tắt khác biệt
 
-Single source of truth: package.json and .env.example
+Nguồn sự thật duy nhất: `package.json` và `.env.example`

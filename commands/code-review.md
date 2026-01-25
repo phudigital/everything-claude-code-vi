@@ -1,40 +1,40 @@
 # Code Review
 
-Comprehensive security and quality review of uncommitted changes:
+Đánh giá toàn diện về bảo mật và chất lượng của các thay đổi chưa được commit:
 
-1. Get changed files: git diff --name-only HEAD
+1. Lấy các tệp đã thay đổi: `git diff --name-only HEAD`
 
-2. For each changed file, check for:
+2. Đối với mỗi tệp đã thay đổi, kiểm tra:
 
-**Security Issues (CRITICAL):**
-- Hardcoded credentials, API keys, tokens
-- SQL injection vulnerabilities
-- XSS vulnerabilities  
-- Missing input validation
-- Insecure dependencies
-- Path traversal risks
+**Vấn Đề Bảo Mật (NGHIÊM TRỌNG):**
+- Thông tin xác thực, khóa API, token được hardcode
+- Lỗ hổng SQL injection
+- Lỗ hổng XSS
+- Thiếu xác thực đầu vào
+- Các dependency không an toàn
+- Rủi ro Path traversal
 
-**Code Quality (HIGH):**
-- Functions > 50 lines
-- Files > 800 lines
-- Nesting depth > 4 levels
-- Missing error handling
-- console.log statements
-- TODO/FIXME comments
-- Missing JSDoc for public APIs
+**Chất Lượng Mã (CAO):**
+- Hàm > 50 dòng
+- Tệp > 800 dòng
+- Độ sâu lồng nhau > 4 cấp
+- Thiếu xử lý lỗi
+- Các câu lệnh console.log
+- Bình luận TODO/FIXME
+- Thiếu JSDoc cho các API công khai
 
-**Best Practices (MEDIUM):**
-- Mutation patterns (use immutable instead)
-- Emoji usage in code/comments
-- Missing tests for new code
-- Accessibility issues (a11y)
+**Các Phương Pháp Hay Nhất (TRUNG BÌNH):**
+- Các mẫu đột biến (sử dụng bất biến thay thế)
+- Sử dụng Emoji trong mã/bình luận
+- Thiếu kiểm thử cho mã mới
+- Các vấn đề về khả năng truy cập (a11y)
 
-3. Generate report with:
-   - Severity: CRITICAL, HIGH, MEDIUM, LOW
-   - File location and line numbers
-   - Issue description
-   - Suggested fix
+3. Tạo báo cáo với:
+   - Mức độ nghiêm trọng: NGHIÊM TRỌNG, CAO, TRUNG BÌNH, THẤP
+   - Vị trí tệp và số dòng
+   - Mô tả vấn đề
+   - Đề xuất sửa lỗi
 
-4. Block commit if CRITICAL or HIGH issues found
+4. Chặn commit nếu tìm thấy vấn đề NGHIÊM TRỌNG hoặc CAO
 
-Never approve code with security vulnerabilities!
+Không bao giờ phê duyệt mã có lỗ hổng bảo mật!

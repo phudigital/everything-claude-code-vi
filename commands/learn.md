@@ -1,70 +1,70 @@
-# /learn - Extract Reusable Patterns
+# /learn - Trích Xuất Các Mẫu Tái Sử Dụng
 
-Analyze the current session and extract any patterns worth saving as skills.
+Phân tích phiên làm việc hiện tại và trích xuất bất kỳ mẫu (pattern) nào đáng lưu lại dưới dạng kỹ năng (skill).
 
-## Trigger
+## Kích Hoạt
 
-Run `/learn` at any point during a session when you've solved a non-trivial problem.
+Chạy `/learn` bất kỳ lúc nào trong phiên làm việc khi bạn đã giải quyết được một vấn đề không tầm thường.
 
-## What to Extract
+## Những Gì Cần Trích Xuất
 
-Look for:
+Tìm kiếm:
 
-1. **Error Resolution Patterns**
-   - What error occurred?
-   - What was the root cause?
-   - What fixed it?
-   - Is this reusable for similar errors?
+1.  **Các Mẫu Giải Quyết Lỗi**
+    -   Lỗi gì đã xảy ra?
+    -   Nguyên nhân gốc rễ là gì?
+    -   Cái gì đã sửa nó?
+    -   Điều này có thể tái sử dụng cho các lỗi tương tự không?
 
-2. **Debugging Techniques**
-   - Non-obvious debugging steps
-   - Tool combinations that worked
-   - Diagnostic patterns
+2.  **Kỹ Thuật Gỡ Lỗi**
+    -   Các bước gỡ lỗi không rõ ràng
+    -   Sự kết hợp công cụ đã hoạt động
+    -   Các mẫu chẩn đoán
 
-3. **Workarounds**
-   - Library quirks
-   - API limitations
-   - Version-specific fixes
+3.  **Cách Giải Quyết Tạm Thời (Workarounds)**
+    -   Các đặc điểm kỳ quặc của thư viện
+    -   Hạn chế của API
+    -   Các bản sửa lỗi cụ thể cho phiên bản
 
-4. **Project-Specific Patterns**
-   - Codebase conventions discovered
-   - Architecture decisions made
-   - Integration patterns
+4.  **Các Mẫu Đặc Thù Dự Án**
+    -   Các quy ước codebase đã khám phá
+    -   Các quyết định kiến trúc đã thực hiện
+    -   Các mẫu tích hợp
 
-## Output Format
+## Định Dạng Đầu Ra
 
-Create a skill file at `~/.claude/skills/learned/[pattern-name].md`:
+Tạo một tệp kỹ năng tại `~/.claude/skills/learned/[pattern-name].md`:
 
 ```markdown
-# [Descriptive Pattern Name]
+# [Tên Mẫu Mô Tả]
 
 **Extracted:** [Date]
-**Context:** [Brief description of when this applies]
+**Context:** [Mô tả ngắn gọn khi nào điều này áp dụng]
 
 ## Problem
-[What problem this solves - be specific]
+[Vấn đề này giải quyết là gì - hãy cụ thể]
 
 ## Solution
-[The pattern/technique/workaround]
+[Mẫu/kỹ thuật/giải pháp tạm thời]
 
 ## Example
-[Code example if applicable]
+[Ví dụ mã nếu có]
 
 ## When to Use
-[Trigger conditions - what should activate this skill]
+[Điều kiện kích hoạt - khi nào nên kích hoạt kỹ năng này]
 ```
 
-## Process
+## Quy Trình
 
-1. Review the session for extractable patterns
-2. Identify the most valuable/reusable insight
-3. Draft the skill file
-4. Ask user to confirm before saving
-5. Save to `~/.claude/skills/learned/`
+1.  Xem lại phiên làm việc để tìm các mẫu có thể trích xuất
+2.  Xác định thông tin chi tiết có giá trị/tái sử dụng nhất
+3.  Soạn thảo tệp kỹ năng
+4.  Yêu cầu người dùng xác nhận trước khi lưu
+5.  Lưu vào `~/.claude/skills/learned/`
 
-## Notes
+## Ghi Chú
 
-- Don't extract trivial fixes (typos, simple syntax errors)
-- Don't extract one-time issues (specific API outages, etc.)
-- Focus on patterns that will save time in future sessions
-- Keep skills focused - one pattern per skill
+-   Đừng trích xuất các sửa lỗi tầm thường (lỗi chính tả, lỗi cú pháp đơn giản)
+-   Đừng trích xuất các vấn đề một lần (sự cố API cụ thể, v.v.)
+-   Tập trung vào các mẫu sẽ tiết kiệm thời gian trong các phiên tương lai
+-   Giữ các kỹ năng tập trung - một mẫu cho mỗi kỹ năng

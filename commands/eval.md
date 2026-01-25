@@ -1,54 +1,54 @@
-# Eval Command
+# Lệnh Eval
 
-Manage eval-driven development workflow.
+Quản lý quy trình phát triển dựa trên đánh giá (eval-driven development).
 
-## Usage
+## Sử Dụng
 
 `/eval [define|check|report|list] [feature-name]`
 
-## Define Evals
+## Định Nghĩa Evals
 
 `/eval define feature-name`
 
-Create a new eval definition:
+Tạo một định nghĩa eval mới:
 
-1. Create `.claude/evals/feature-name.md` with template:
+1. Tạo `.claude/evals/feature-name.md` với mẫu:
 
 ```markdown
 ## EVAL: feature-name
 Created: $(date)
 
 ### Capability Evals
-- [ ] [Description of capability 1]
-- [ ] [Description of capability 2]
+- [ ] [Mô tả khả năng 1]
+- [ ] [Mô tả khả năng 2]
 
 ### Regression Evals
-- [ ] [Existing behavior 1 still works]
-- [ ] [Existing behavior 2 still works]
+- [ ] [Hành vi hiện tại 1 vẫn hoạt động]
+- [ ] [Hành vi hiện tại 2 vẫn hoạt động]
 
 ### Success Criteria
-- pass@3 > 90% for capability evals
-- pass^3 = 100% for regression evals
+- pass@3 > 90% cho capability evals
+- pass^3 = 100% cho regression evals
 ```
 
-2. Prompt user to fill in specific criteria
+2. Nhắc người dùng điền vào các tiêu chí cụ thể
 
-## Check Evals
+## Kiểm Tra Evals
 
 `/eval check feature-name`
 
-Run evals for a feature:
+Chạy evals cho một tính năng:
 
-1. Read eval definition from `.claude/evals/feature-name.md`
-2. For each capability eval:
-   - Attempt to verify criterion
-   - Record PASS/FAIL
-   - Log attempt in `.claude/evals/feature-name.log`
-3. For each regression eval:
-   - Run relevant tests
-   - Compare against baseline
-   - Record PASS/FAIL
-4. Report current status:
+1. Đọc định nghĩa eval từ `.claude/evals/feature-name.md`
+2. Đối với mỗi capability eval:
+   - Cố gắng xác minh tiêu chí
+   - Ghi lại PASS/FAIL
+   - Ghi log nỗ lực vào `.claude/evals/feature-name.log`
+3. Đối với mỗi regression eval:
+   - Chạy các kiểm thử liên quan
+   - So sánh với cơ sở (baseline)
+   - Ghi lại PASS/FAIL
+4. Báo cáo trạng thái hiện tại:
 
 ```
 EVAL CHECK: feature-name
@@ -58,11 +58,11 @@ Regression: X/Y passing
 Status: IN PROGRESS / READY
 ```
 
-## Report Evals
+## Báo Cáo Evals
 
 `/eval report feature-name`
 
-Generate comprehensive eval report:
+Tạo báo cáo eval toàn diện:
 
 ```
 EVAL REPORT: feature-name
@@ -89,18 +89,18 @@ Regression pass^3: 100%
 
 NOTES
 -----
-[Any issues, edge cases, or observations]
+[Bất kỳ vấn đề, trường hợp biên hoặc quan sát nào]
 
 RECOMMENDATION
 --------------
 [SHIP / NEEDS WORK / BLOCKED]
 ```
 
-## List Evals
+## Liệt Kê Evals
 
 `/eval list`
 
-Show all eval definitions:
+Hiển thị tất cả các định nghĩa eval:
 
 ```
 EVAL DEFINITIONS
@@ -110,11 +110,11 @@ feature-search    [5/5 passing] READY
 feature-export    [0/4 passing] NOT STARTED
 ```
 
-## Arguments
+## Tham Số
 
 $ARGUMENTS:
-- `define <name>` - Create new eval definition
-- `check <name>` - Run and check evals
-- `report <name>` - Generate full report
-- `list` - Show all evals
-- `clean` - Remove old eval logs (keeps last 10 runs)
+- `define <name>` - Tạo định nghĩa eval mới
+- `check <name>` - Chạy và kiểm tra evals
+- `report <name>` - Tạo báo cáo đầy đủ
+- `list` - Hiển thị tất cả evals
+- `clean` - Xóa các log eval cũ (giữ lại 10 lần chạy gần nhất)

@@ -1,29 +1,29 @@
 # Build and Fix
 
-Incrementally fix TypeScript and build errors:
+Sửa lỗi TypeScript và build một cách tăng dần:
 
-1. Run build: npm run build or pnpm build
+1. Chạy build: `npm run build` hoặc `pnpm build`
 
-2. Parse error output:
-   - Group by file
-   - Sort by severity
+2. Phân tích đầu ra lỗi:
+   - Nhóm theo tệp
+   - Sắp xếp theo mức độ nghiêm trọng
 
-3. For each error:
-   - Show error context (5 lines before/after)
-   - Explain the issue
-   - Propose fix
-   - Apply fix
-   - Re-run build
-   - Verify error resolved
+3. Đối với mỗi lỗi:
+   - Hiển thị ngữ cảnh lỗi (5 dòng trước/sau)
+   - Giải thích vấn đề
+   - Đề xuất sửa lỗi
+   - Áp dụng sửa lỗi
+   - Chạy lại build
+   - Xác minh lỗi đã được giải quyết
 
-4. Stop if:
-   - Fix introduces new errors
-   - Same error persists after 3 attempts
-   - User requests pause
+4. Dừng lại nếu:
+   - Sửa lỗi tạo ra lỗi mới
+   - Cùng một lỗi tồn tại sau 3 lần thử
+   - Người dùng yêu cầu tạm dừng
 
-5. Show summary:
-   - Errors fixed
-   - Errors remaining
-   - New errors introduced
+5. Hiển thị tóm tắt:
+   - Lỗi đã sửa
+   - Lỗi còn lại
+   - Lỗi mới được giới thiệu
 
-Fix one error at a time for safety!
+Sửa từng lỗi một để đảm bảo an toàn!

@@ -1,145 +1,145 @@
-# Contributing to Everything Claude Code
+# Đóng góp cho Everything Claude Code
 
-Thanks for wanting to contribute. This repo is meant to be a community resource for Claude Code users.
+Cảm ơn bạn đã muốn đóng góp. Repo này nhằm mục đích trở thành một nguồn tài nguyên cộng đồng cho người dùng Claude Code.
 
-## What We're Looking For
+## Những Gì Chúng Tôi Đang Tìm Kiếm
 
 ### Agents
 
-New agents that handle specific tasks well:
-- Language-specific reviewers (Python, Go, Rust)
-- Framework experts (Django, Rails, Laravel, Spring)
-- DevOps specialists (Kubernetes, Terraform, CI/CD)
-- Domain experts (ML pipelines, data engineering, mobile)
+Các agent mới xử lý tốt các nhiệm vụ cụ thể:
+- Người đánh giá cụ thể theo ngôn ngữ (Python, Go, Rust)
+- Chuyên gia Framework (Django, Rails, Laravel, Spring)
+- Chuyên gia DevOps (Kubernetes, Terraform, CI/CD)
+- Chuyên gia miền (ML pipelines, kỹ thuật dữ liệu, mobile)
 
 ### Skills
 
-Workflow definitions and domain knowledge:
-- Language best practices
-- Framework patterns
-- Testing strategies
-- Architecture guides
-- Domain-specific knowledge
+Định nghĩa quy trình làm việc và kiến thức miền:
+- Các phương pháp hay nhất về ngôn ngữ
+- Các mẫu Framework
+- Chiến lược kiểm thử
+- Hướng dẫn kiến trúc
+- Kiến thức miền cụ thể
 
 ### Commands
 
-Slash commands that invoke useful workflows:
-- Deployment commands
-- Testing commands
-- Documentation commands
-- Code generation commands
+Các lệnh Slash kích hoạt các quy trình làm việc hữu ích:
+- Các lệnh triển khai
+- Các lệnh kiểm thử
+- Các lệnh tài liệu
+- Các lệnh tạo mã
 
 ### Hooks
 
-Useful automations:
-- Linting/formatting hooks
-- Security checks
-- Validation hooks
-- Notification hooks
+Các tự động hóa hữu ích:
+- Hooks linting/formatting
+- Kiểm tra bảo mật
+- Hooks xác thực
+- Hooks thông báo
 
 ### Rules
 
-Always-follow guidelines:
-- Security rules
-- Code style rules
-- Testing requirements
-- Naming conventions
+Các hướng dẫn luôn phải tuân theo:
+- Quy tắc bảo mật
+- Quy tắc kiểu mã
+- Yêu cầu kiểm thử
+- Quy ước đặt tên
 
-### MCP Configurations
+### Cấu hình MCP
 
-New or improved MCP server configs:
-- Database integrations
-- Cloud provider MCPs
-- Monitoring tools
-- Communication tools
+Cấu hình máy chủ MCP mới hoặc được cải thiện:
+- Tích hợp cơ sở dữ liệu
+- MCP nhà cung cấp đám mây
+- Công cụ giám sát
+- Công cụ giao tiếp
 
 ---
 
-## How to Contribute
+## Cách Đóng Góp
 
-### 1. Fork the repo
+### 1. Fork repo
 
 ```bash
 git clone https://github.com/YOUR_USERNAME/everything-claude-code.git
 cd everything-claude-code
 ```
 
-### 2. Create a branch
+### 2. Tạo một nhánh (branch)
 
 ```bash
 git checkout -b add-python-reviewer
 ```
 
-### 3. Add your contribution
+### 3. Thêm đóng góp của bạn
 
-Place files in the appropriate directory:
-- `agents/` for new agents
-- `skills/` for skills (can be single .md or directory)
-- `commands/` for slash commands
-- `rules/` for rule files
-- `hooks/` for hook configurations
-- `mcp-configs/` for MCP server configs
+Đặt các tệp vào thư mục thích hợp:
+- `agents/` cho các agent mới
+- `skills/` cho các kỹ năng (có thể là một tệp .md hoặc thư mục)
+- `commands/` cho các lệnh slash
+- `rules/` cho các tệp quy tắc
+- `hooks/` cho các cấu hình hook
+- `mcp-configs/` cho các cấu hình máy chủ MCP
 
-### 4. Follow the format
+### 4. Tuân theo định dạng
 
-**Agents** should have frontmatter:
+**Agents** nên có frontmatter:
 
 ```markdown
 ---
 name: agent-name
-description: What it does
+description: Những gì nó làm
 tools: Read, Grep, Glob, Bash
 model: sonnet
 ---
 
-Instructions here...
+Hướng dẫn ở đây...
 ```
 
-**Skills** should be clear and actionable:
+**Skills** nên rõ ràng và có thể thực hiện được:
 
 ```markdown
-# Skill Name
+# Tên Kỹ Năng
 
-## When to Use
-
-...
-
-## How It Works
+## Khi Nào Sử Dụng
 
 ...
 
-## Examples
+## Cách Hoạt Động
+
+...
+
+## Ví Dụ
 
 ...
 ```
 
-**Commands** should explain what they do:
+**Commands** nên giải thích những gì chúng làm:
 
 ```markdown
 ---
-description: Brief description of command
+description: Mô tả ngắn gọn về lệnh
 ---
 
-# Command Name
+# Tên Lệnh
 
-Detailed instructions...
+Hướng dẫn chi tiết...
 ```
 
-**Hooks** should include descriptions:
+**Hooks** nên bao gồm các mô tả:
 
 ```json
 {
   "matcher": "...",
   "hooks": [...],
-  "description": "What this hook does"
+  "description": "Hook này làm gì"
 }
 ```
 
-### 5. Test your contribution
+### 5. Kiểm tra đóng góp của bạn
 
-Make sure your config works with Claude Code before submitting.
+Đảm bảo cấu hình của bạn hoạt động với Claude Code trước khi gửi.
 
-### 6. Submit a PR
+### 6. Gửi PR
 
 ```bash
 git add .
@@ -147,45 +147,45 @@ git commit -m "Add Python code reviewer agent"
 git push origin add-python-reviewer
 ```
 
-Then open a PR with:
-- What you added
-- Why it's useful
-- How you tested it
+Sau đó mở một PR với:
+- Những gì bạn đã thêm
+- Tại sao nó hữu ích
+- Cách bạn đã kiểm tra nó
 
 ---
 
-## Guidelines
+## Hướng Dẫn
 
-### Do
+### Nên
 
-- Keep configs focused and modular
-- Include clear descriptions
-- Test before submitting
-- Follow existing patterns
-- Document any dependencies
+- Giữ các cấu hình tập trung và theo mô-đun
+- Bao gồm các mô tả rõ ràng
+- Kiểm tra trước khi gửi
+- Tuân theo các mẫu hiện có
+- Tài liệu hóa bất kỳ sự phụ thuộc nào
 
-### Don't
+### Không Nên
 
-- Include sensitive data (API keys, tokens, paths)
-- Add overly complex or niche configs
-- Submit untested configs
-- Create duplicate functionality
-- Add configs that require specific paid services without alternatives
-
----
-
-## File Naming
-
-- Use lowercase with hyphens: `python-reviewer.md`
-- Be descriptive: `tdd-workflow.md` not `workflow.md`
-- Match the agent/skill name to the filename
+- Bao gồm dữ liệu nhạy cảm (API keys, token, đường dẫn)
+- Thêm các cấu hình quá phức tạp hoặc quá hẹp
+- Gửi các cấu hình chưa được kiểm tra
+- Tạo chức năng trùng lặp
+- Thêm các cấu hình yêu cầu các dịch vụ trả phí cụ thể mà không có lựa chọn thay thế
 
 ---
 
-## Questions?
+## Đặt Tên Tệp
 
-Open an issue or reach out on X: [@affaanmustafa](https://x.com/affaanmustafa)
+- Sử dụng chữ thường với dấu gạch ngang: `python-reviewer.md`
+- Phải mô tả được nội dung: `tdd-workflow.md` không phải `workflow.md`
+- Khớp tên agent/skill với tên tệp
 
 ---
 
-Thanks for contributing. Let's build a great resource together.
+## Câu hỏi?
+
+Mở một vấn đề (issue) hoặc liên hệ trên X: [@affaanmustafa](https://x.com/affaanmustafa)
+
+---
+
+Cảm ơn bạn đã đóng góp. Hãy cùng nhau xây dựng một nguồn tài nguyên tuyệt vời.

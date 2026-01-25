@@ -1,52 +1,52 @@
 ---
-description: Enforce test-driven development workflow. Scaffold interfaces, generate tests FIRST, then implement minimal code to pass. Ensure 80%+ coverage.
+description: Thực thi quy trình phát triển hướng kiểm thử (TDD). Scaffold interfaces, tạo kiểm thử TRƯỚC, sau đó triển khai mã tối thiểu để vượt qua. Đảm bảo độ bao phủ 80%+.
 ---
 
-# TDD Command
+# Lệnh TDD
 
-This command invokes the **tdd-guide** agent to enforce test-driven development methodology.
+Lệnh này gọi agent **tdd-guide** để thực thi phương pháp phát triển hướng kiểm thử.
 
-## What This Command Does
+## Lệnh Này Làm Gì
 
-1. **Scaffold Interfaces** - Define types/interfaces first
-2. **Generate Tests First** - Write failing tests (RED)
-3. **Implement Minimal Code** - Write just enough to pass (GREEN)
-4. **Refactor** - Improve code while keeping tests green (REFACTOR)
-5. **Verify Coverage** - Ensure 80%+ test coverage
+1.  **Scaffold Interfaces** - Định nghĩa types/interfaces trước
+2.  **Tạo Kiểm Thử Trước** - Viết các bài kiểm thử thất bại (RED)
+3.  **Triển Khai Mã Tối Thiểu** - Viết vừa đủ để vượt qua (GREEN)
+4.  **Tái Cấu Trúc** - Cải thiện mã trong khi vẫn giữ kiểm thử xanh (REFACTOR)
+5.  **Xác Minh Độ Bao Phủ** - Đảm bảo độ bao phủ kiểm thử 80%+
 
-## When to Use
+## Khi Nào Sử Dụng
 
-Use `/tdd` when:
-- Implementing new features
-- Adding new functions/components
-- Fixing bugs (write test that reproduces bug first)
-- Refactoring existing code
-- Building critical business logic
+Sử dụng `/tdd` khi:
+-   Triển khai các tính năng mới
+-   Thêm các hàm/component mới
+-   Sửa lỗi (viết kiểm thử tái tạo lỗi trước)
+-   Tái cấu trúc mã hiện có
+-   Xây dựng logic nghiệp vụ quan trọng
 
-## How It Works
+## Cách Nó Hoạt Động
 
-The tdd-guide agent will:
+Agent tdd-guide sẽ:
 
-1. **Define interfaces** for inputs/outputs
-2. **Write tests that will FAIL** (because code doesn't exist yet)
-3. **Run tests** and verify they fail for the right reason
-4. **Write minimal implementation** to make tests pass
-5. **Run tests** and verify they pass
-6. **Refactor** code while keeping tests green
-7. **Check coverage** and add more tests if below 80%
+1.  **Định nghĩa interfaces** cho đầu vào/đầu ra
+2.  **Viết kiểm thử sẽ THẤT BẠI** (vì mã chưa tồn tại)
+3.  **Chạy kiểm thử** và xác minh chúng thất bại đúng lý do
+4.  **Viết triển khai tối thiểu** để làm cho kiểm thử vượt qua
+5.  **Chạy kiểm thử** và xác minh chúng vượt qua
+6.  **Tái cấu trúc** mã trong khi vẫn giữ kiểm thử xanh
+7.  **Kiểm tra độ bao phủ** và thêm nhiều kiểm thử nếu dưới 80%
 
-## TDD Cycle
+## Chu Trình TDD
 
 ```
 RED → GREEN → REFACTOR → REPEAT
 
-RED:      Write a failing test
-GREEN:    Write minimal code to pass
-REFACTOR: Improve code, keep tests passing
-REPEAT:   Next feature/scenario
+RED:      Viết một bài kiểm thử thất bại
+GREEN:    Viết mã tối thiểu để vượt qua
+REFACTOR: Cải thiện mã, giữ kiểm thử vượt qua
+REPEAT:   Tính năng/kịch bản tiếp theo
 ```
 
-## Example Usage
+## Ví Dụ Sử Dụng
 
 ```
 User: /tdd I need a function to calculate market liquidity score
@@ -253,74 +253,74 @@ Coverage: 100% ✅ (Target: 80%)
 ✅ TDD session complete!
 ```
 
-## TDD Best Practices
+## Các Phương Pháp Hay Nhất Về TDD
 
-**DO:**
-- ✅ Write the test FIRST, before any implementation
-- ✅ Run tests and verify they FAIL before implementing
-- ✅ Write minimal code to make tests pass
-- ✅ Refactor only after tests are green
-- ✅ Add edge cases and error scenarios
-- ✅ Aim for 80%+ coverage (100% for critical code)
+**NÊN:**
+-   ✅ Viết kiểm thử TRƯỚC, trước bất kỳ triển khai nào
+-   ✅ Chạy kiểm thử và xác minh chúng THẤT BẠI trước khi triển khai
+-   ✅ Viết mã tối thiểu để làm cho kiểm thử vượt qua
+-   ✅ Chỉ tái cấu trúc sau khi kiểm thử xanh
+-   ✅ Thêm các trường hợp biên và kịch bản lỗi
+-   ✅ Nhắm mục tiêu độ bao phủ 80%+ (100% cho mã quan trọng)
 
-**DON'T:**
-- ❌ Write implementation before tests
-- ❌ Skip running tests after each change
-- ❌ Write too much code at once
-- ❌ Ignore failing tests
-- ❌ Test implementation details (test behavior)
-- ❌ Mock everything (prefer integration tests)
+**KHÔNG NÊN:**
+-   ❌ Viết triển khai trước kiểm thử
+-   ❌ Bỏ qua việc chạy kiểm thử sau mỗi thay đổi
+-   ❌ Viết quá nhiều mã cùng một lúc
+-   ❌ Bỏ qua các kiểm thử thất bại
+-   ❌ Kiểm thử chi tiết triển khai (kiểm thử hành vi)
+-   ❌ Mock mọi thứ (ưu tiên kiểm thử tích hợp)
 
-## Test Types to Include
+## Các Loại Kiểm Thử Cần Bao Gồm
 
-**Unit Tests** (Function-level):
-- Happy path scenarios
-- Edge cases (empty, null, max values)
-- Error conditions
-- Boundary values
+**Unit Tests** (Cấp hàm):
+-   Kịch bản happy path
+-   Các trường hợp biên (empty, null, max values)
+-   Điều kiện lỗi
+-   Giá trị biên
 
-**Integration Tests** (Component-level):
-- API endpoints
-- Database operations
-- External service calls
-- React components with hooks
+**Integration Tests** (Cấp component):
+-   API endpoints
+-   Hoạt động cơ sở dữ liệu
+-   Các cuộc gọi dịch vụ bên ngoài
+-   React components với hooks
 
-**E2E Tests** (use `/e2e` command):
-- Critical user flows
-- Multi-step processes
-- Full stack integration
+**E2E Tests** (sử dụng lệnh `/e2e`):
+-   Các luồng người dùng quan trọng
+-   Quy trình nhiều bước
+-   Tích hợp full stack
 
-## Coverage Requirements
+## Yêu Cầu Độ Bao Phủ
 
-- **80% minimum** for all code
-- **100% required** for:
-  - Financial calculations
-  - Authentication logic
-  - Security-critical code
-  - Core business logic
+-   **Tối thiểu 80%** cho tất cả mã
+-   **Yêu cầu 100%** cho:
+    -   Các tính toán tài chính
+    -   Logic xác thực
+    -   Mã quan trọng về bảo mật
+    -   Logic nghiệp vụ cốt lõi
 
-## Important Notes
+## Lưu Ý Quan Trọng
 
-**MANDATORY**: Tests must be written BEFORE implementation. The TDD cycle is:
+**BẮT BUỘC**: Kiểm thử phải được viết TRƯỚC KHI triển khai. Chu trình TDD là:
 
-1. **RED** - Write failing test
-2. **GREEN** - Implement to pass
-3. **REFACTOR** - Improve code
+1.  **RED** - Viết kiểm thử thất bại
+2.  **GREEN** - Triển khai để vượt qua
+3.  **REFACTOR** - Cải thiện mã
 
-Never skip the RED phase. Never write code before tests.
+Không bao giờ bỏ qua giai đoạn RED. Không bao giờ viết mã trước kiểm thử.
 
-## Integration with Other Commands
+## Tích Hợp Với Các Lệnh Khác
 
-- Use `/plan` first to understand what to build
-- Use `/tdd` to implement with tests
-- Use `/build-and-fix` if build errors occur
-- Use `/code-review` to review implementation
-- Use `/test-coverage` to verify coverage
+-   Sử dụng `/plan` trước để hiểu những gì cần xây dựng
+-   Sử dụng `/tdd` để triển khai với kiểm thử
+-   Sử dụng `/build-and-fix` nếu xảy ra lỗi build
+-   Sử dụng `/code-review` để đánh giá triển khai
+-   Sử dụng `/test-coverage` để xác minh độ bao phủ
 
-## Related Agents
+## Các Agent Liên Quan
 
-This command invokes the `tdd-guide` agent located at:
+Lệnh này gọi agent `tdd-guide` nằm tại:
 `~/.claude/agents/tdd-guide.md`
 
-And can reference the `tdd-workflow` skill at:
+Và có thể tham khảo kỹ năng `tdd-workflow` tại:
 `~/.claude/skills/tdd-workflow/`

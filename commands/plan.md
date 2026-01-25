@@ -1,39 +1,39 @@
 ---
-description: Restate requirements, assess risks, and create step-by-step implementation plan. WAIT for user CONFIRM before touching any code.
+description: Nêu lại yêu cầu, đánh giá rủi ro và tạo kế hoạch triển khai từng bước. ĐỢI người dùng XÁC NHẬN trước khi chạm vào bất kỳ mã nào.
 ---
 
-# Plan Command
+# Lệnh Plan (Lập Kế Hoạch)
 
-This command invokes the **planner** agent to create a comprehensive implementation plan before writing any code.
+Lệnh này gọi agent **planner** để tạo kế hoạch triển khai toàn diện trước khi viết bất kỳ mã nào.
 
-## What This Command Does
+## Lệnh Này Làm Gì
 
-1. **Restate Requirements** - Clarify what needs to be built
-2. **Identify Risks** - Surface potential issues and blockers
-3. **Create Step Plan** - Break down implementation into phases
-4. **Wait for Confirmation** - MUST receive user approval before proceeding
+1.  **Nêu Lại Yêu Cầu** - Làm rõ những gì cần xây dựng
+2.  **Xác Định Rủi Ro** - Đưa ra các vấn đề tiềm ẩn và các yếu tố chặn
+3.  **Tạo Kế Hoạch Các Bước** - Chia nhỏ việc triển khai thành các giai đoạn
+4.  **Đợi Xác Nhận** - PHẢI nhận được sự chấp thuận của người dùng trước khi tiếp tục
 
-## When to Use
+## Khi Nào Sử Dụng
 
-Use `/plan` when:
-- Starting a new feature
-- Making significant architectural changes
-- Working on complex refactoring
-- Multiple files/components will be affected
-- Requirements are unclear or ambiguous
+Sử dụng `/plan` khi:
+-   Bắt đầu một tính năng mới
+-   Thực hiện các thay đổi kiến trúc quan trọng
+-   Làm việc trên tái cấu trúc phức tạp
+-   Nhiều tệp/thành phần sẽ bị ảnh hưởng
+-   Yêu cầu không rõ ràng hoặc mơ hồ
 
-## How It Works
+## Cách Nó Hoạt Động
 
-The planner agent will:
+Agent planner sẽ:
 
-1. **Analyze the request** and restate requirements in clear terms
-2. **Break down into phases** with specific, actionable steps
-3. **Identify dependencies** between components
-4. **Assess risks** and potential blockers
-5. **Estimate complexity** (High/Medium/Low)
-6. **Present the plan** and WAIT for your explicit confirmation
+1.  **Phân tích yêu cầu** và nêu lại các yêu cầu bằng các thuật ngữ rõ ràng
+2.  **Chia nhỏ thành các giai đoạn** với các bước cụ thể, có thể hành động
+3.  **Xác định các sự phụ thuộc** giữa các thành phần
+4.  **Đánh giá rủi ro** và các yếu tố chặn tiềm ẩn
+5.  **Ước tính độ phức tạp** (Cao/Trung bình/Thấp)
+6.  **Trình bày kế hoạch** và ĐỢI sự xác nhận rõ ràng của bạn
 
-## Example Usage
+## Ví Dụ Sử Dụng
 
 ```
 User: /plan I need to add real-time notifications when markets resolve
@@ -91,23 +91,23 @@ Agent (planner):
 **WAITING FOR CONFIRMATION**: Proceed with this plan? (yes/no/modify)
 ```
 
-## Important Notes
+## Lưu Ý Quan Trọng
 
-**CRITICAL**: The planner agent will **NOT** write any code until you explicitly confirm the plan with "yes" or "proceed" or similar affirmative response.
+**NGHIÊM TRỌNG**: Agent planner sẽ **KHÔNG** viết bất kỳ mã nào cho đến khi bạn xác nhận rõ ràng kế hoạch bằng "yes" hoặc "proceed" hoặc phản hồi khẳng định tương tự.
 
-If you want changes, respond with:
-- "modify: [your changes]"
-- "different approach: [alternative]"
+Nếu bạn muốn thay đổi, hãy phản hồi với:
+- "modify: [thay đổi của bạn]"
+- "different approach: [thay thế]"
 - "skip phase 2 and do phase 3 first"
 
-## Integration with Other Commands
+## Tích Hợp Với Các Lệnh Khác
 
-After planning:
-- Use `/tdd` to implement with test-driven development
-- Use `/build-and-fix` if build errors occur
-- Use `/code-review` to review completed implementation
+Sau khi lập kế hoạch:
+-   Sử dụng `/tdd` để triển khai với phát triển hướng kiểm thử
+-   Sử dụng `/build-and-fix` nếu xảy ra lỗi build
+-   Sử dụng `/code-review` để đánh giá triển khai đã hoàn thành
 
-## Related Agents
+## Các Agent Liên Quan
 
-This command invokes the `planner` agent located at:
+Lệnh này gọi agent `planner` nằm tại:
 `~/.claude/agents/planner.md`

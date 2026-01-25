@@ -1,17 +1,17 @@
-# Update Codemaps
+# Update Codemaps (Cập Nhật Codemap)
 
-Analyze the codebase structure and update architecture documentation:
+Phân tích cấu trúc codebase và cập nhật tài liệu kiến trúc:
 
-1. Scan all source files for imports, exports, and dependencies
-2. Generate token-lean codemaps in the following format:
-   - codemaps/architecture.md - Overall architecture
-   - codemaps/backend.md - Backend structure  
-   - codemaps/frontend.md - Frontend structure
-   - codemaps/data.md - Data models and schemas
+1. Quét tất cả các tệp nguồn để tìm imports, exports và dependencies
+2. Tạo các codemap tinh gọn token ở các định dạng sau:
+   - `codemaps/architecture.md` - Kiến trúc tổng thể
+   - `codemaps/backend.md` - Cấu trúc Backend
+   - `codemaps/frontend.md` - Cấu trúc Frontend
+   - `codemaps/data.md` - Mô hình dữ liệu và lược đồ
 
-3. Calculate diff percentage from previous version
-4. If changes > 30%, request user approval before updating
-5. Add freshness timestamp to each codemap
-6. Save reports to .reports/codemap-diff.txt
+3. Tính toán phần trăm khác biệt so với phiên bản trước
+4. Nếu thay đổi > 30%, yêu cầu sự chấp thuận của người dùng trước khi cập nhật
+5. Thêm dấu thời gian mới vào mỗi codemap
+6. Lưu báo cáo vào `.reports/codemap-diff.txt`
 
-Use TypeScript/Node.js for analysis. Focus on high-level structure, not implementation details.
+Sử dụng TypeScript/Node.js để phân tích. Tập trung vào cấu trúc cấp cao, không phải chi tiết triển khai.

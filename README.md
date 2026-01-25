@@ -1,133 +1,133 @@
 # Everything Claude Code
 
-**The complete collection of Claude Code configs from an Anthropic hackathon winner.**
+**Bộ sưu tập đầy đủ các cấu hình Claude Code từ người chiến thắng cuộc thi hackathon của Anthropic.**
 
-Production-ready agents, skills, hooks, commands, rules, and MCP configurations evolved over 10+ months of intensive daily use building real products.
+Các agent, kỹ năng (skills), hooks, lệnh (commands), quy tắc (rules) và cấu hình MCP sẵn sàng cho sản xuất được phát triển qua hơn 10 tháng sử dụng hàng ngày để xây dựng các sản phẩm thực tế.
 
 ---
 
-## The Guides
+## Các Hướng Dẫn
 
-This repo is the raw code only. The guides explain everything.
+Kho lưu trữ này chỉ chứa mã nguồn thô. Các hướng dẫn sẽ giải thích mọi thứ.
 
-### Start Here: The Shorthand Guide
+### Bắt đầu từ đây: Hướng Dẫn Nhanh
 
 <img width="592" height="445" alt="image" src="https://github.com/user-attachments/assets/1a471488-59cc-425b-8345-5245c7efbcef" />
 
-**[The Shorthand Guide to Everything Claude Code](https://x.com/affaanmustafa/status/2012378465664745795)**
+**[Hướng Dẫn Nhanh về Everything Claude Code](https://x.com/affaanmustafa/status/2012378465664745795)**
 
-The foundation - what each config type does, how to structure your setup, context window management, and the philosophy behind these configs. **Read this first.**
+Nền tảng - chức năng của từng loại cấu hình, cách cấu trúc thiết lập của bạn, quản lý cửa sổ ngữ cảnh (context window), và triết lý đằng sau những cấu hình này. **Hãy đọc cái này trước.**
 
 ---
 
-### Then: The Longform Guide
+### Sau đó: Hướng Dẫn Chi Tiết
 
 <img width="609" height="428" alt="image" src="https://github.com/user-attachments/assets/c9ca43bc-b149-427f-b551-af6840c368f0" />
 
-**[The Longform Guide to Everything Claude Code](https://x.com/affaanmustafa/status/2014040193557471352)**
+**[Hướng Dẫn Chi Tiết về Everything Claude Code](https://x.com/affaanmustafa/status/2014040193557471352)**
 
-The advanced techniques - token optimization, memory persistence across sessions, verification loops & evals, parallelization strategies, subagent orchestration, and continuous learning. Everything in this guide has working code in this repo.
+Các kỹ thuật nâng cao - tối ưu hóa token, duy trì bộ nhớ qua các phiên làm việc, vòng lặp xác minh & đánh giá (evals), chiến lược song song hóa, điều phối subagent, và học tập liên tục. Mọi thứ trong hướng dẫn này đều có mã hoạt động trong kho lưu trữ này.
 
-| Topic | What You'll Learn |
+| Chủ đề | Bạn Sẽ Học Được Gì |
 |-------|-------------------|
-| Token Optimization | Model selection, system prompt slimming, background processes |
-| Memory Persistence | Hooks that save/load context across sessions automatically |
-| Continuous Learning | Auto-extract patterns from sessions into reusable skills |
-| Verification Loops | Checkpoint vs continuous evals, grader types, pass@k metrics |
-| Parallelization | Git worktrees, cascade method, when to scale instances |
-| Subagent Orchestration | The context problem, iterative retrieval pattern |
+| Tối ưu hóa Token | Lựa chọn mô hình, tinh gọn system prompt, các quy trình nền |
+| Duy trì Bộ nhớ | Hooks tự động lưu/tải ngữ cảnh qua các phiên |
+| Học tập Liên tục | Tự động trích xuất các mẫu (pattern) từ phiên làm việc thành các kỹ năng tái sử dụng |
+| Vòng lặp Xác minh | Checkpoint vs đánh giá liên tục, các loại chấm điểm, chỉ số pass@k |
+| Song song hóa | Git worktrees, phương pháp cascade, khi nào cần mở rộng instance |
+| Điều phối Subagent | Vấn đề ngữ cảnh, mô hình truy xuất lặp lại |
 
 
 ---
 
-## What's Inside
+## Bên Trong Có Gì
 
-This repo is a **Claude Code plugin** - install it directly or copy components manually.
+Kho lưu trữ này là một **plugin Claude Code** - cài đặt trực tiếp hoặc sao chép các thành phần thủ công.
 
 ```
 everything-claude-code/
-|-- .claude-plugin/   # Plugin and marketplace manifests
-|   |-- plugin.json         # Plugin metadata and component paths
-|   |-- marketplace.json    # Marketplace catalog for /plugin marketplace add
+|-- .claude-plugin/   # Plugin và manifest marketplace
+|   |-- plugin.json         # Metadata của plugin và đường dẫn thành phần
+|   |-- marketplace.json    # Danh mục Marketplace cho /plugin marketplace add
 |
-|-- agents/           # Specialized subagents for delegation
-|   |-- planner.md           # Feature implementation planning
-|   |-- architect.md         # System design decisions
-|   |-- tdd-guide.md         # Test-driven development
-|   |-- code-reviewer.md     # Quality and security review
-|   |-- security-reviewer.md # Vulnerability analysis
+|-- agents/           # Các subagent chuyên biệt để ủy quyền
+|   |-- planner.md           # Lập kế hoạch triển khai tính năng
+|   |-- architect.md         # Các quyết định thiết kế hệ thống
+|   |-- tdd-guide.md         # Phát triển hướng kiểm thử (TDD)
+|   |-- code-reviewer.md     # Đánh giá chất lượng và bảo mật
+|   |-- security-reviewer.md # Phân tích lỗ hổng bảo mật
 |   |-- build-error-resolver.md
-|   |-- e2e-runner.md        # Playwright E2E testing
-|   |-- refactor-cleaner.md  # Dead code cleanup
-|   |-- doc-updater.md       # Documentation sync
+|   |-- e2e-runner.md        # Kiểm thử E2E với Playwright
+|   |-- refactor-cleaner.md  # Dọn dẹp mã chết
+|   |-- doc-updater.md       # Đồng bộ tài liệu
 |
-|-- skills/           # Workflow definitions and domain knowledge
-|   |-- coding-standards/           # Language best practices
-|   |-- backend-patterns/           # API, database, caching patterns
-|   |-- frontend-patterns/          # React, Next.js patterns
-|   |-- continuous-learning/        # Auto-extract patterns from sessions (Longform Guide)
-|   |-- strategic-compact/          # Manual compaction suggestions (Longform Guide)
-|   |-- tdd-workflow/               # TDD methodology
-|   |-- security-review/            # Security checklist
-|   |-- eval-harness/               # Verification loop evaluation (Longform Guide)
-|   |-- verification-loop/          # Continuous verification (Longform Guide)
+|-- skills/           # Định nghĩa quy trình làm việc và kiến thức miền
+|   |-- coding-standards/           # Các phương pháp hay nhất về ngôn ngữ
+|   |-- backend-patterns/           # Các mẫu API, cơ sở dữ liệu, caching
+|   |-- frontend-patterns/          # Các mẫu React, Next.js
+|   |-- continuous-learning/        # Tự động trích xuất mẫu từ phiên làm việc (Hướng Dẫn Chi Tiết)
+|   |-- strategic-compact/          # Gợi ý nén thủ công (Hướng Dẫn Chi Tiết)
+|   |-- tdd-workflow/               # Phương pháp luận TDD
+|   |-- security-review/            # Danh sách kiểm tra bảo mật
+|   |-- eval-harness/               # Đánh giá vòng lặp xác minh (Hướng Dẫn Chi Tiết)
+|   |-- verification-loop/          # Xác minh liên tục (Hướng Dẫn Chi Tiết)
 |
-|-- commands/         # Slash commands for quick execution
-|   |-- tdd.md              # /tdd - Test-driven development
-|   |-- plan.md             # /plan - Implementation planning
-|   |-- e2e.md              # /e2e - E2E test generation
-|   |-- code-review.md      # /code-review - Quality review
-|   |-- build-fix.md        # /build-fix - Fix build errors
-|   |-- refactor-clean.md   # /refactor-clean - Dead code removal
-|   |-- learn.md            # /learn - Extract patterns mid-session (Longform Guide)
-|   |-- checkpoint.md       # /checkpoint - Save verification state (Longform Guide)
-|   |-- verify.md           # /verify - Run verification loop (Longform Guide)
+|-- commands/         # Các lệnh slash để thực thi nhanh
+|   |-- tdd.md              # /tdd - Phát triển hướng kiểm thử
+|   |-- plan.md             # /plan - Lập kế hoạch triển khai
+|   |-- e2e.md              # /e2e - Tạo kiểm thử E2E
+|   |-- code-review.md      # /code-review - Đánh giá chất lượng
+|   |-- build-fix.md        # /build-fix - Sửa lỗi build
+|   |-- refactor-clean.md   # /refactor-clean - Xóa mã chết
+|   |-- learn.md            # /learn - Trích xuất mẫu giữa phiên (Hướng Dẫn Chi Tiết)
+|   |-- checkpoint.md       # /checkpoint - Lưu trạng thái xác minh (Hướng Dẫn Chi Tiết)
+|   |-- verify.md           # /verify - Chạy vòng lặp xác minh (Hướng Dẫn Chi Tiết)
 |
-|-- rules/            # Always-follow guidelines (copy to ~/.claude/rules/)
-|   |-- security.md         # Mandatory security checks
-|   |-- coding-style.md     # Immutability, file organization
-|   |-- testing.md          # TDD, 80% coverage requirement
-|   |-- git-workflow.md     # Commit format, PR process
-|   |-- agents.md           # When to delegate to subagents
-|   |-- performance.md      # Model selection, context management
+|-- rules/            # Các hướng dẫn luôn phải tuân theo (sao chép vào ~/.claude/rules/)
+|   |-- security.md         # Kiểm tra bảo mật bắt buộc
+|   |-- coding-style.md     # Tính bất biến, tổ chức tệp
+|   |-- testing.md          # TDD, yêu cầu 80% coverage
+|   |-- git-workflow.md     # Định dạng commit, quy trình PR
+|   |-- agents.md           # Khi nào nên ủy quyền cho subagent
+|   |-- performance.md      # Lựa chọn mô hình, quản lý ngữ cảnh
 |
-|-- hooks/            # Trigger-based automations
-|   |-- hooks.json                # All hooks config (PreToolUse, PostToolUse, Stop, etc.)
-|   |-- memory-persistence/       # Session lifecycle hooks (Longform Guide)
-|   |-- strategic-compact/        # Compaction suggestions (Longform Guide)
+|-- hooks/            # Tự động hóa dựa trên trình kích hoạt (trigger)
+|   |-- hooks.json                # Tất cả cấu hình hooks (PreToolUse, PostToolUse, Stop, v.v.)
+|   |-- memory-persistence/       # Hooks vòng đời phiên làm việc (Hướng Dẫn Chi Tiết)
+|   |-- strategic-compact/        # Gợi ý nén (Hướng Dẫn Chi Tiết)
 |
-|-- contexts/         # Dynamic system prompt injection contexts (Longform Guide)
-|   |-- dev.md              # Development mode context
-|   |-- review.md           # Code review mode context
-|   |-- research.md         # Research/exploration mode context
+|-- contexts/         # Ngữ cảnh tiêm system prompt động (Hướng Dẫn Chi Tiết)
+|   |-- dev.md              # Ngữ cảnh chế độ phát triển
+|   |-- review.md           # Ngữ cảnh chế độ đánh giá mã
+|   |-- research.md         # Ngữ cảnh chế độ nghiên cứu/khám phá
 |
-|-- examples/         # Example configurations and sessions
-|   |-- CLAUDE.md           # Example project-level config
-|   |-- user-CLAUDE.md      # Example user-level config
+|-- examples/         # Cấu hình ví dụ và các phiên làm việc
+|   |-- CLAUDE.md           # Cấu hình cấp dự án ví dụ
+|   |-- user-CLAUDE.md      # Cấu hình cấp người dùng ví dụ
 |
-|-- mcp-configs/      # MCP server configurations
-|   |-- mcp-servers.json    # GitHub, Supabase, Vercel, Railway, etc.
+|-- mcp-configs/      # Cấu hình máy chủ MCP
+|   |-- mcp-servers.json    # GitHub, Supabase, Vercel, Railway, v.v.
 |
-|-- marketplace.json  # Self-hosted marketplace config (for /plugin marketplace add)
+|-- marketplace.json  # Cấu hình marketplace tự host (cho /plugin marketplace add)
 ```
 
 ---
 
-## Installation
+## Cài đặt
 
-### Option 1: Install as Plugin (Recommended)
+### Tùy chọn 1: Cài đặt dưới dạng Plugin (Khuyên dùng)
 
-The easiest way to use this repo - install as a Claude Code plugin:
+Cách dễ nhất để sử dụng kho lưu trữ này - cài đặt như một plugin Claude Code:
 
 ```bash
-# Add this repo as a marketplace
+# Thêm repo này làm marketplace
 /plugin marketplace add affaan-m/everything-claude-code
 
-# Install the plugin
+# Cài đặt plugin
 /plugin install everything-claude-code@everything-claude-code
 ```
 
-Or add directly to your `~/.claude/settings.json`:
+Hoặc thêm trực tiếp vào `~/.claude/settings.json`:
 
 ```json
 {
@@ -145,176 +145,176 @@ Or add directly to your `~/.claude/settings.json`:
 }
 ```
 
-This gives you instant access to all commands, agents, skills, and hooks.
+Điều này cho phép bạn truy cập tức thì vào tất cả các lệnh, agent, kỹ năng và hooks.
 
 ---
 
-### Option 2: Manual Installation
+### Tùy chọn 2: Cài đặt Thủ công
 
-If you prefer manual control over what's installed:
+Nếu bạn thích kiểm soát thủ công những gì được cài đặt:
 
 ```bash
-# Clone the repo
+# Clone repo
 git clone https://github.com/affaan-m/everything-claude-code.git
 
-# Copy agents to your Claude config
+# Sao chép agents vào cấu hình Claude của bạn
 cp everything-claude-code/agents/*.md ~/.claude/agents/
 
-# Copy rules
+# Sao chép rules
 cp everything-claude-code/rules/*.md ~/.claude/rules/
 
-# Copy commands
+# Sao chép commands
 cp everything-claude-code/commands/*.md ~/.claude/commands/
 
-# Copy skills
+# Sao chép skills
 cp -r everything-claude-code/skills/* ~/.claude/skills/
 ```
 
-#### Add hooks to settings.json
+#### Thêm hooks vào settings.json
 
-Copy the hooks from `hooks/hooks.json` to your `~/.claude/settings.json`.
+Sao chép các hooks từ `hooks/hooks.json` vào `~/.claude/settings.json` của bạn.
 
-#### Configure MCPs
+#### Cấu hình MCP
 
-Copy desired MCP servers from `mcp-configs/mcp-servers.json` to your `~/.claude.json`.
+Sao chép các máy chủ MCP mong muốn từ `mcp-configs/mcp-servers.json` vào `~/.claude.json` của bạn.
 
-**Important:** Replace `YOUR_*_HERE` placeholders with your actual API keys.
-
----
-
-### Read the Guides
-
-Seriously, read the guides. These configs make 10x more sense with context.
-
-1. **[Shorthand Guide](https://x.com/affaanmustafa/status/2012378465664745795)** - Setup and foundations
-2. **[Longform Guide](https://x.com/affaanmustafa/status/2014040193557471352)** - Advanced techniques (token optimization, memory persistence, evals, parallelization)
+**Quan trọng:** Thay thế các placeholder `YOUR_*_HERE` bằng các khóa API thực tế của bạn.
 
 ---
 
-## Key Concepts
+### Đọc Hướng Dẫn
+
+Thực sự, hãy đọc các hướng dẫn. Những cấu hình này sẽ dễ hiểu hơn gấp 10 lần khi có ngữ cảnh.
+
+1. **[Hướng Dẫn Nhanh](https://x.com/affaanmustafa/status/2012378465664745795)** - Thiết lập và nền tảng
+2. **[Hướng Dẫn Chi Tiết](https://x.com/affaanmustafa/status/2014040193557471352)** - Các kỹ thuật nâng cao (tối ưu hóa token, duy trì bộ nhớ, evals, song song hóa)
+
+---
+
+## Các Khái Niệm Chính
 
 ### Agents
 
-Subagents handle delegated tasks with limited scope. Example:
+Các subagent xử lý các nhiệm vụ được ủy quyền với phạm vi giới hạn. Ví dụ:
 
 ```markdown
 ---
 name: code-reviewer
-description: Reviews code for quality, security, and maintainability
+description: Đánh giá mã về chất lượng, bảo mật và khả năng bảo trì
 tools: Read, Grep, Glob, Bash
 model: opus
 ---
 
-You are a senior code reviewer...
+Bạn là một người đánh giá mã cấp cao...
 ```
 
 ### Skills
 
-Skills are workflow definitions invoked by commands or agents:
+Kỹ năng là các định nghĩa quy trình làm việc được gọi bởi các lệnh hoặc agent:
 
 ```markdown
-# TDD Workflow
+# Quy trình TDD
 
-1. Define interfaces first
-2. Write failing tests (RED)
-3. Implement minimal code (GREEN)
-4. Refactor (IMPROVE)
-5. Verify 80%+ coverage
+1. Định nghĩa giao diện trước
+2. Viết các bài kiểm thử thất bại (RED)
+3. Triển khai mã tối thiểu (GREEN)
+4. Tái cấu trúc (IMPROVE)
+5. Xác minh độ bao phủ 80%+
 ```
 
 ### Hooks
 
-Hooks fire on tool events. Example - warn about console.log:
+Hooks kích hoạt dựa trên các sự kiện công cụ. Ví dụ - cảnh báo về console.log:
 
 ```json
 {
   "matcher": "tool == \"Edit\" && tool_input.file_path matches \"\\\\.(ts|tsx|js|jsx)$\"",
   "hooks": [{
     "type": "command",
-    "command": "#!/bin/bash\ngrep -n 'console\\.log' \"$file_path\" && echo '[Hook] Remove console.log' >&2"
+    "command": "#!/bin/bash\ngrep -n 'console\\.log' \"$file_path\" && echo \'[Hook] Remove console.log\' >&2"
   }]
 }
 ```
 
 ### Rules
 
-Rules are always-follow guidelines. Keep them modular:
+Các quy tắc là những hướng dẫn luôn phải tuân theo. Hãy giữ chúng theo mô-đun:
 
 ```
 ~/.claude/rules/
-  security.md      # No hardcoded secrets
-  coding-style.md  # Immutability, file limits
-  testing.md       # TDD, coverage requirements
+  security.md      # Không có bí mật (secrets) được hardcode
+  coding-style.md  # Tính bất biến, giới hạn tệp
+  testing.md       # TDD, yêu cầu độ bao phủ
 ```
 
 ---
 
-## Contributing
+## Đóng góp
 
-**Contributions are welcome and encouraged.**
+**Các đóng góp đều được hoan nghênh và khuyến khích.**
 
-This repo is meant to be a community resource. If you have:
-- Useful agents or skills
-- Clever hooks
-- Better MCP configurations
-- Improved rules
+Kho lưu trữ này nhằm mục đích là một tài nguyên cộng đồng. Nếu bạn có:
+- Các agent hoặc skill hữu ích
+- Các hook thông minh
+- Cấu hình MCP tốt hơn
+- Các quy tắc được cải thiện
 
-Please contribute! See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
+Hãy đóng góp! Xem [CONTRIBUTING.md](CONTRIBUTING.md) để biết hướng dẫn.
 
-### Ideas for Contributions
+### Ý tưởng cho Đóng góp
 
-- Language-specific skills (Python, Go, Rust patterns)
-- Framework-specific configs (Django, Rails, Laravel)
-- DevOps agents (Kubernetes, Terraform, AWS)
-- Testing strategies (different frameworks)
-- Domain-specific knowledge (ML, data engineering, mobile)
-
----
-
-## Background
-
-I've been using Claude Code since the experimental rollout. Won the Anthropic x Forum Ventures hackathon in Sep 2025 building [zenith.chat](https://zenith.chat) with [@DRodriguezFX](https://x.com/DRodriguezFX) - entirely using Claude Code.
-
-These configs are battle-tested across multiple production applications.
+- Kỹ năng đặc thù ngôn ngữ (Python, Go, Rust patterns)
+- Cấu hình đặc thù Framework (Django, Rails, Laravel)
+- Agent DevOps (Kubernetes, Terraform, AWS)
+- Chiến lược kiểm thử (các framework khác nhau)
+- Kiến thức miền cụ thể (ML, kỹ thuật dữ liệu, mobile)
 
 ---
 
-## Important Notes
+## Bối cảnh
 
-### Context Window Management
+Tôi đã sử dụng Claude Code từ khi triển khai thử nghiệm. Đã chiến thắng hackathon Anthropic x Forum Ventures vào tháng 9 năm 2025 khi xây dựng [zenith.chat](https://zenith.chat) cùng với [@DRodriguezFX](https://x.com/DRodriguezFX) - hoàn toàn sử dụng Claude Code.
 
-**Critical:** Don't enable all MCPs at once. Your 200k context window can shrink to 70k with too many tools enabled.
-
-Rule of thumb:
-- Have 20-30 MCPs configured
-- Keep under 10 enabled per project
-- Under 80 tools active
-
-Use `disabledMcpServers` in project config to disable unused ones.
-
-### Customization
-
-These configs work for my workflow. You should:
-1. Start with what resonates
-2. Modify for your stack
-3. Remove what you don't use
-4. Add your own patterns
+Các cấu hình này đã được kiểm chứng qua nhiều ứng dụng sản xuất.
 
 ---
 
-## Links
+## Lưu ý Quan trọng
 
-- **Shorthand Guide (Start Here):** [The Shorthand Guide to Everything Claude Code](https://x.com/affaanmustafa/status/2012378465664745795)
-- **Longform Guide (Advanced):** [The Longform Guide to Everything Claude Code](https://x.com/affaanmustafa/status/2014040193557471352)
-- **Follow:** [@affaanmustafa](https://x.com/affaanmustafa)
+### Quản lý Cửa sổ Ngữ cảnh (Context Window)
+
+**Quan trọng:** Đừng kích hoạt tất cả các MCP cùng một lúc. Cửa sổ ngữ cảnh 200k của bạn có thể giảm xuống còn 70k với quá nhiều công cụ được kích hoạt.
+
+Quy tắc ngón tay cái:
+- Có 20-30 MCP được cấu hình
+- Giữ dưới 10 MCP được kích hoạt cho mỗi dự án
+- Dưới 80 công cụ hoạt động
+
+Sử dụng `disabledMcpServers` trong cấu hình dự án để vô hiệu hóa những cái không sử dụng.
+
+### Tùy chỉnh
+
+Các cấu hình này hoạt động cho quy trình làm việc của tôi. Bạn nên:
+1. Bắt đầu với những gì phù hợp
+2. Sửa đổi cho stack của bạn
+3. Loại bỏ những gì bạn không sử dụng
+4. Thêm các mẫu (pattern) của riêng bạn
+
+---
+
+## Liên kết
+
+- **Hướng Dẫn Nhanh (Bắt đầu từ đây):** [Hướng Dẫn Nhanh về Everything Claude Code](https://x.com/affaanmustafa/status/2012378465664745795)
+- **Hướng Dẫn Chi Tiết (Nâng cao):** [Hướng Dẫn Chi Tiết về Everything Claude Code](https://x.com/affaanmustafa/status/2014040193557471352)
+- **Theo dõi:** [@affaanmustafa](https://x.com/affaanmustafa)
 - **zenith.chat:** [zenith.chat](https://zenith.chat)
 
 ---
 
-## License
+## Giấy phép
 
-MIT - Use freely, modify as needed, contribute back if you can.
+MIT - Sử dụng tự do, sửa đổi khi cần thiết, đóng góp lại nếu bạn có thể.
 
 ---
 
-**Star this repo if it helps. Read both guides. Build something great.**
+**Gắn sao (Star) cho repo này nếu nó giúp ích. Đọc cả hai hướng dẫn. Xây dựng một cái gì đó tuyệt vời.**

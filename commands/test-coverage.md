@@ -1,27 +1,27 @@
-# Test Coverage
+# Test Coverage (Độ Bao Phủ Kiểm Thử)
 
-Analyze test coverage and generate missing tests:
+Phân tích độ bao phủ kiểm thử và tạo các kiểm thử còn thiếu:
 
-1. Run tests with coverage: npm test --coverage or pnpm test --coverage
+1. Chạy kiểm thử với coverage: `npm test --coverage` hoặc `pnpm test --coverage`
 
-2. Analyze coverage report (coverage/coverage-summary.json)
+2. Phân tích báo cáo coverage (`coverage/coverage-summary.json`)
 
-3. Identify files below 80% coverage threshold
+3. Xác định các tệp dưới ngưỡng coverage 80%
 
-4. For each under-covered file:
-   - Analyze untested code paths
-   - Generate unit tests for functions
-   - Generate integration tests for APIs
-   - Generate E2E tests for critical flows
+4. Đối với mỗi tệp chưa được bao phủ đủ:
+   - Phân tích các đường dẫn mã chưa được kiểm thử
+   - Tạo unit tests cho các hàm
+   - Tạo integration tests cho các API
+   - Tạo E2E tests cho các luồng quan trọng
 
-5. Verify new tests pass
+5. Xác minh các kiểm thử mới pass
 
-6. Show before/after coverage metrics
+6. Hiển thị các chỉ số coverage trước/sau
 
-7. Ensure project reaches 80%+ overall coverage
+7. Đảm bảo dự án đạt coverage tổng thể 80%+
 
-Focus on:
-- Happy path scenarios
-- Error handling
-- Edge cases (null, undefined, empty)
-- Boundary conditions
+Tập trung vào:
+- Kịch bản happy path
+- Xử lý lỗi
+- Các trường hợp biên (null, undefined, empty)
+- Các điều kiện biên

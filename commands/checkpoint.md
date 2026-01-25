@@ -1,37 +1,37 @@
-# Checkpoint Command
+# Lệnh Checkpoint
 
-Create or verify a checkpoint in your workflow.
+Tạo hoặc xác minh một checkpoint trong quy trình làm việc của bạn.
 
-## Usage
+## Sử Dụng
 
 `/checkpoint [create|verify|list] [name]`
 
-## Create Checkpoint
+## Tạo Checkpoint
 
-When creating a checkpoint:
+Khi tạo một checkpoint:
 
-1. Run `/verify quick` to ensure current state is clean
-2. Create a git stash or commit with checkpoint name
-3. Log checkpoint to `.claude/checkpoints.log`:
+1. Chạy `/verify quick` để đảm bảo trạng thái hiện tại sạch sẽ
+2. Tạo một git stash hoặc commit với tên checkpoint
+3. Ghi log checkpoint vào `.claude/checkpoints.log`:
 
 ```bash
 echo "$(date +%Y-%m-%d-%H:%M) | $CHECKPOINT_NAME | $(git rev-parse --short HEAD)" >> .claude/checkpoints.log
 ```
 
-4. Report checkpoint created
+4. Báo cáo checkpoint đã được tạo
 
-## Verify Checkpoint
+## Xác Minh Checkpoint
 
-When verifying against a checkpoint:
+Khi xác minh so với một checkpoint:
 
-1. Read checkpoint from log
-2. Compare current state to checkpoint:
-   - Files added since checkpoint
-   - Files modified since checkpoint
-   - Test pass rate now vs then
-   - Coverage now vs then
+1. Đọc checkpoint từ log
+2. So sánh trạng thái hiện tại với checkpoint:
+   - Các tệp được thêm kể từ checkpoint
+   - Các tệp được sửa đổi kể từ checkpoint
+   - Tỷ lệ pass kiểm thử bây giờ so với lúc đó
+   - Độ bao phủ bây giờ so với lúc đó
 
-3. Report:
+3. Báo cáo:
 ```
 CHECKPOINT COMPARISON: $NAME
 ============================
@@ -41,17 +41,17 @@ Coverage: +X% / -Y%
 Build: [PASS/FAIL]
 ```
 
-## List Checkpoints
+## Liệt Kê Checkpoints
 
-Show all checkpoints with:
-- Name
-- Timestamp
+Hiển thị tất cả checkpoints với:
+- Tên
+- Dấu thời gian
 - Git SHA
-- Status (current, behind, ahead)
+- Trạng thái (hiện tại, phía sau, phía trước)
 
-## Workflow
+## Quy Trình Làm Việc
 
-Typical checkpoint flow:
+Luồng checkpoint điển hình:
 
 ```
 [Start] --> /checkpoint create "feature-start"
@@ -65,10 +65,10 @@ Typical checkpoint flow:
 [PR] --> /checkpoint verify "feature-start"
 ```
 
-## Arguments
+## Tham Số
 
 $ARGUMENTS:
-- `create <name>` - Create named checkpoint
-- `verify <name>` - Verify against named checkpoint
-- `list` - Show all checkpoints
-- `clear` - Remove old checkpoints (keeps last 5)
+- `create <name>` - Tạo checkpoint có tên
+- `verify <name>` - Xác minh so với checkpoint có tên
+- `list` - Hiển thị tất cả checkpoints
+- `clear` - Xóa các checkpoint cũ (giữ lại 5 cái gần nhất)

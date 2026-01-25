@@ -1,39 +1,39 @@
-# Verification Command
+# Lệnh Verification (Xác Minh)
 
-Run comprehensive verification on current codebase state.
+Chạy xác minh toàn diện trên trạng thái codebase hiện tại.
 
-## Instructions
+## Hướng Dẫn
 
-Execute verification in this exact order:
+Thực thi xác minh theo đúng thứ tự sau:
 
-1. **Build Check**
-   - Run the build command for this project
-   - If it fails, report errors and STOP
+1.  **Kiểm Tra Build**
+    -   Chạy lệnh build cho dự án này
+    -   Nếu thất bại, báo cáo lỗi và DỪNG LẠI
 
-2. **Type Check**
-   - Run TypeScript/type checker
-   - Report all errors with file:line
+2.  **Kiểm Tra Kiểu (Type Check)**
+    -   Chạy TypeScript/type checker
+    -   Báo cáo tất cả các lỗi với file:line
 
-3. **Lint Check**
-   - Run linter
-   - Report warnings and errors
+3.  **Kiểm Tra Lint**
+    -   Chạy linter
+    -   Báo cáo cảnh báo và lỗi
 
-4. **Test Suite**
-   - Run all tests
-   - Report pass/fail count
-   - Report coverage percentage
+4.  **Bộ Kiểm Thử**
+    -   Chạy tất cả các kiểm thử
+    -   Báo cáo số lượng pass/fail
+    -   Báo cáo tỷ lệ bao phủ
 
-5. **Console.log Audit**
-   - Search for console.log in source files
-   - Report locations
+5.  **Kiểm Toán Console.log**
+    -   Tìm kiếm console.log trong các tệp nguồn
+    -   Báo cáo vị trí
 
-6. **Git Status**
-   - Show uncommitted changes
-   - Show files modified since last commit
+6.  **Trạng Thái Git**
+    -   Hiển thị các thay đổi chưa commit
+    -   Hiển thị các tệp đã sửa đổi kể từ commit cuối cùng
 
-## Output
+## Đầu Ra
 
-Produce a concise verification report:
+Tạo một báo cáo xác minh ngắn gọn:
 
 ```
 VERIFICATION: [PASS/FAIL]
@@ -48,12 +48,12 @@ Logs:     [OK/X console.logs]
 Ready for PR: [YES/NO]
 ```
 
-If any critical issues, list them with fix suggestions.
+Nếu có bất kỳ vấn đề nghiêm trọng nào, hãy liệt kê chúng với các đề xuất sửa lỗi.
 
-## Arguments
+## Tham Số
 
-$ARGUMENTS can be:
-- `quick` - Only build + types
-- `full` - All checks (default)
-- `pre-commit` - Checks relevant for commits
-- `pre-pr` - Full checks plus security scan
+$ARGUMENTS có thể là:
+- `quick` - Chỉ build + types
+- `full` - Tất cả các kiểm tra (mặc định)
+- `pre-commit` - Các kiểm tra liên quan đến commit
+- `pre-pr` - Kiểm tra đầy đủ cộng với quét bảo mật

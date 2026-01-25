@@ -1,40 +1,40 @@
 ---
-description: Generate and run end-to-end tests with Playwright. Creates test journeys, runs tests, captures screenshots/videos/traces, and uploads artifacts.
+description: Tạo và chạy các bài kiểm thử đầu cuối (end-to-end) với Playwright. Tạo hành trình kiểm thử, chạy kiểm thử, chụp ảnh màn hình/video/traces và tải lên artifact.
 ---
 
-# E2E Command
+# Lệnh E2E
 
-This command invokes the **e2e-runner** agent to generate, maintain, and execute end-to-end tests using Playwright.
+Lệnh này gọi agent **e2e-runner** để tạo, bảo trì và thực thi các bài kiểm thử đầu cuối sử dụng Playwright.
 
-## What This Command Does
+## Lệnh Này Làm Gì
 
-1. **Generate Test Journeys** - Create Playwright tests for user flows
-2. **Run E2E Tests** - Execute tests across browsers
-3. **Capture Artifacts** - Screenshots, videos, traces on failures
-4. **Upload Results** - HTML reports and JUnit XML
-5. **Identify Flaky Tests** - Quarantine unstable tests
+1.  **Tạo Hành Trình Kiểm Thử** - Tạo các bài kiểm thử Playwright cho các luồng người dùng
+2.  **Chạy Kiểm Thử E2E** - Thực thi kiểm thử trên nhiều trình duyệt
+3.  **Chụp Artifact** - Ảnh chụp màn hình, video, traces khi thất bại
+4.  **Tải Lên Kết Quả** - Báo cáo HTML và JUnit XML
+5.  **Xác Định Kiểm Thử Flaky** - Cách ly các bài kiểm thử không ổn định
 
-## When to Use
+## Khi Nào Sử Dụng
 
-Use `/e2e` when:
-- Testing critical user journeys (login, trading, payments)
-- Verifying multi-step flows work end-to-end
-- Testing UI interactions and navigation
-- Validating integration between frontend and backend
-- Preparing for production deployment
+Sử dụng `/e2e` khi:
+-   Kiểm thử các hành trình người dùng quan trọng (đăng nhập, giao dịch, thanh toán)
+-   Xác minh các luồng nhiều bước hoạt động từ đầu đến cuối
+-   Kiểm thử tương tác UI và điều hướng
+-   Xác thực tích hợp giữa frontend và backend
+-   Chuẩn bị cho việc triển khai production
 
-## How It Works
+## Cách Nó Hoạt Động
 
-The e2e-runner agent will:
+Agent e2e-runner sẽ:
 
-1. **Analyze user flow** and identify test scenarios
-2. **Generate Playwright test** using Page Object Model pattern
-3. **Run tests** across multiple browsers (Chrome, Firefox, Safari)
-4. **Capture failures** with screenshots, videos, and traces
-5. **Generate report** with results and artifacts
-6. **Identify flaky tests** and recommend fixes
+1.  **Phân tích luồng người dùng** và xác định các kịch bản kiểm thử
+2.  **Tạo mã kiểm thử Playwright** sử dụng mẫu Page Object Model
+3.  **Chạy kiểm thử** trên nhiều trình duyệt (Chrome, Firefox, Safari)
+4.  **Chụp lỗi** với ảnh chụp màn hình, video và traces
+5.  **Tạo báo cáo** với kết quả và artifact
+6.  **Xác định kiểm thử flaky** và đề xuất sửa lỗi
 
-## Example Usage
+## Ví Dụ Sử Dụng
 
 ```
 User: /e2e Test the market search and view flow
@@ -204,35 +204,35 @@ View report: npx playwright show-report
 
 ## Test Artifacts
 
-When tests run, the following artifacts are captured:
+Khi kiểm thử chạy, các artifact sau được ghi lại:
 
-**On All Tests:**
-- HTML Report with timeline and results
-- JUnit XML for CI integration
+**Trên Tất Cả Kiểm Thử:**
+- Báo cáo HTML với dòng thời gian và kết quả
+- JUnit XML cho tích hợp CI
 
-**On Failure Only:**
-- Screenshot of the failing state
-- Video recording of the test
-- Trace file for debugging (step-by-step replay)
-- Network logs
+**Chỉ Khi Thất Bại:**
+- Ảnh chụp màn hình trạng thái thất bại
+- Video ghi lại quá trình kiểm thử
+- Tệp Trace để gỡ lỗi (phát lại từng bước)
+- Logs mạng
 - Console logs
 
-## Viewing Artifacts
+## Xem Artifacts
 
 ```bash
-# View HTML report in browser
+# Xem báo cáo HTML trong trình duyệt
 npx playwright show-report
 
-# View specific trace file
+# Xem tệp trace cụ thể
 npx playwright show-trace artifacts/trace-abc123.zip
 
-# Screenshots are saved in artifacts/ directory
+# Ảnh chụp màn hình được lưu trong thư mục artifacts/
 open artifacts/search-results.png
 ```
 
-## Flaky Test Detection
+## Phát Hiện Kiểm Thử Flaky
 
-If a test fails intermittently:
+Nếu một bài kiểm thử thất bại không liên tục:
 
 ```
 ⚠️  FLAKY TEST DETECTED: tests/e2e/markets/trade.spec.ts
@@ -251,19 +251,19 @@ Recommended fixes:
 Quarantine recommendation: Mark as test.fixme() until fixed
 ```
 
-## Browser Configuration
+## Cấu Hình Trình Duyệt
 
-Tests run on multiple browsers by default:
+Các kiểm thử chạy trên nhiều trình duyệt theo mặc định:
 - ✅ Chromium (Desktop Chrome)
 - ✅ Firefox (Desktop)
 - ✅ WebKit (Desktop Safari)
-- ✅ Mobile Chrome (optional)
+- ✅ Mobile Chrome (tùy chọn)
 
-Configure in `playwright.config.ts` to adjust browsers.
+Cấu hình trong `playwright.config.ts` để điều chỉnh trình duyệt.
 
-## CI/CD Integration
+## Tích Hợp CI/CD
 
-Add to your CI pipeline:
+Thêm vào pipeline CI của bạn:
 
 ```yaml
 # .github/workflows/e2e.yml
@@ -281,83 +281,83 @@ Add to your CI pipeline:
     path: playwright-report/
 ```
 
-## PMX-Specific Critical Flows
+## Các Luồng Quan Trọng Cụ Thể Cho PMX
 
-For PMX, prioritize these E2E tests:
+Đối với PMX, ưu tiên các kiểm thử E2E này:
 
-**🔴 CRITICAL (Must Always Pass):**
-1. User can connect wallet
-2. User can browse markets
-3. User can search markets (semantic search)
-4. User can view market details
-5. User can place trade (with test funds)
-6. Market resolves correctly
-7. User can withdraw funds
+**🔴 NGHIÊM TRỌNG (Phải Luôn Pass):**
+1.  Người dùng có thể kết nối ví
+2.  Người dùng có thể duyệt thị trường
+3.  Người dùng có thể tìm kiếm thị trường (tìm kiếm ngữ nghĩa)
+4.  Người dùng có thể xem chi tiết thị trường
+5.  Người dùng có thể đặt lệnh (với tiền test)
+6.  Thị trường giải quyết chính xác
+7.  Người dùng có thể rút tiền
 
-**🟡 IMPORTANT:**
-1. Market creation flow
-2. User profile updates
-3. Real-time price updates
-4. Chart rendering
-5. Filter and sort markets
-6. Mobile responsive layout
+**🟡 QUAN TRỌNG:**
+1.  Luồng tạo thị trường
+2.  Cập nhật hồ sơ người dùng
+3.  Cập nhật giá thời gian thực
+4.  Hiển thị biểu đồ
+5.  Lọc và sắp xếp thị trường
+6.  Bố cục phản hồi trên di động
 
-## Best Practices
+## Các Phương Pháp Hay Nhất
 
-**DO:**
-- ✅ Use Page Object Model for maintainability
-- ✅ Use data-testid attributes for selectors
-- ✅ Wait for API responses, not arbitrary timeouts
-- ✅ Test critical user journeys end-to-end
-- ✅ Run tests before merging to main
-- ✅ Review artifacts when tests fail
+**NÊN:**
+-   ✅ Sử dụng Page Object Model để dễ bảo trì
+-   ✅ Sử dụng thuộc tính data-testid cho selectors
+-   ✅ Chờ phản hồi API, không chờ thời gian tùy ý
+-   ✅ Kiểm thử các hành trình người dùng quan trọng từ đầu đến cuối
+-   ✅ Chạy kiểm thử trước khi merge vào main
+-   ✅ Xem xét artifact khi kiểm thử thất bại
 
-**DON'T:**
-- ❌ Use brittle selectors (CSS classes can change)
-- ❌ Test implementation details
-- ❌ Run tests against production
-- ❌ Ignore flaky tests
-- ❌ Skip artifact review on failures
-- ❌ Test every edge case with E2E (use unit tests)
+**KHÔNG NÊN:**
+-   ❌ Sử dụng các selectors dễ vỡ (class CSS có thể thay đổi)
+-   ❌ Kiểm thử chi tiết triển khai
+-   ❌ Chạy kiểm thử trên production
+-   ❌ Bỏ qua các kiểm thử flaky
+-   ❌ Bỏ qua việc xem xét artifact khi thất bại
+-   ❌ Kiểm thử mọi trường hợp biên với E2E (sử dụng unit tests)
 
-## Important Notes
+## Lưu Ý Quan Trọng
 
-**CRITICAL for PMX:**
-- E2E tests involving real money MUST run on testnet/staging only
-- Never run trading tests against production
-- Set `test.skip(process.env.NODE_ENV === 'production')` for financial tests
-- Use test wallets with small test funds only
+**NGHIÊM TRỌNG cho PMX:**
+-   Các kiểm thử E2E liên quan đến tiền thật PHẢI chạy trên testnet/staging
+-   Không bao giờ chạy kiểm thử giao dịch trên production
+-   Đặt `test.skip(process.env.NODE_ENV === 'production')` cho các kiểm thử tài chính
+-   Chỉ sử dụng ví test với số tiền test nhỏ
 
-## Integration with Other Commands
+## Tích Hợp Với Các Lệnh Khác
 
-- Use `/plan` to identify critical journeys to test
-- Use `/tdd` for unit tests (faster, more granular)
-- Use `/e2e` for integration and user journey tests
-- Use `/code-review` to verify test quality
+-   Sử dụng `/plan` để xác định các hành trình quan trọng cần kiểm thử
+-   Sử dụng `/tdd` cho unit tests (nhanh hơn, chi tiết hơn)
+-   Sử dụng `/e2e` cho kiểm thử tích hợp và hành trình người dùng
+-   Sử dụng `/code-review` để xác minh chất lượng kiểm thử
 
-## Related Agents
+## Các Agent Liên Quan
 
-This command invokes the `e2e-runner` agent located at:
+Lệnh này gọi agent `e2e-runner` nằm tại:
 `~/.claude/agents/e2e-runner.md`
 
-## Quick Commands
+## Các Lệnh Nhanh
 
 ```bash
-# Run all E2E tests
+# Chạy tất cả kiểm thử E2E
 npx playwright test
 
-# Run specific test file
+# Chạy tệp kiểm thử cụ thể
 npx playwright test tests/e2e/markets/search.spec.ts
 
-# Run in headed mode (see browser)
+# Chạy ở chế độ headed (xem trình duyệt)
 npx playwright test --headed
 
-# Debug test
+# Debug kiểm thử
 npx playwright test --debug
 
-# Generate test code
+# Tạo mã kiểm thử
 npx playwright codegen http://localhost:3000
 
-# View report
+# Xem báo cáo
 npx playwright show-report
 ```

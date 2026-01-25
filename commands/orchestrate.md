@@ -1,102 +1,102 @@
-# Orchestrate Command
+# Lệnh Orchestrate (Điều Phối)
 
-Sequential agent workflow for complex tasks.
+Quy trình làm việc agent tuần tự cho các nhiệm vụ phức tạp.
 
-## Usage
+## Sử Dụng
 
 `/orchestrate [workflow-type] [task-description]`
 
-## Workflow Types
+## Các Loại Quy Trình Làm Việc
 
 ### feature
-Full feature implementation workflow:
+Quy trình triển khai tính năng đầy đủ:
 ```
 planner -> tdd-guide -> code-reviewer -> security-reviewer
 ```
 
 ### bugfix
-Bug investigation and fix workflow:
+Quy trình điều tra và sửa lỗi:
 ```
 explorer -> tdd-guide -> code-reviewer
 ```
 
 ### refactor
-Safe refactoring workflow:
+Quy trình tái cấu trúc an toàn:
 ```
 architect -> code-reviewer -> tdd-guide
 ```
 
 ### security
-Security-focused review:
+Đánh giá tập trung vào bảo mật:
 ```
 security-reviewer -> code-reviewer -> architect
 ```
 
-## Execution Pattern
+## Mẫu Thực Thi
 
-For each agent in the workflow:
+Đối với mỗi agent trong quy trình làm việc:
 
-1. **Invoke agent** with context from previous agent
-2. **Collect output** as structured handoff document
-3. **Pass to next agent** in chain
-4. **Aggregate results** into final report
+1.  **Gọi agent** với ngữ cảnh từ agent trước đó
+2.  **Thu thập đầu ra** dưới dạng tài liệu bàn giao (handoff document) có cấu trúc
+3.  **Chuyển sang agent tiếp theo** trong chuỗi
+4.  **Tổng hợp kết quả** vào báo cáo cuối cùng
 
-## Handoff Document Format
+## Định Dạng Tài Liệu Bàn Giao
 
-Between agents, create handoff document:
+Giữa các agent, tạo tài liệu bàn giao:
 
 ```markdown
 ## HANDOFF: [previous-agent] -> [next-agent]
 
 ### Context
-[Summary of what was done]
+[Tóm tắt những gì đã làm]
 
 ### Findings
-[Key discoveries or decisions]
+[Những phát hiện hoặc quyết định chính]
 
 ### Files Modified
-[List of files touched]
+[Danh sách các tệp đã chạm vào]
 
 ### Open Questions
-[Unresolved items for next agent]
+[Các mục chưa được giải quyết cho agent tiếp theo]
 
 ### Recommendations
-[Suggested next steps]
+[Các bước tiếp theo được đề xuất]
 ```
 
-## Example: Feature Workflow
+## Ví Dụ: Quy Trình Tính Năng
 
 ```
 /orchestrate feature "Add user authentication"
 ```
 
-Executes:
+Thực thi:
 
-1. **Planner Agent**
-   - Analyzes requirements
-   - Creates implementation plan
-   - Identifies dependencies
-   - Output: `HANDOFF: planner -> tdd-guide`
+1.  **Planner Agent**
+    -   Phân tích yêu cầu
+    -   Tạo kế hoạch triển khai
+    -   Xác định các sự phụ thuộc
+    -   Đầu ra: `HANDOFF: planner -> tdd-guide`
 
-2. **TDD Guide Agent**
-   - Reads planner handoff
-   - Writes tests first
-   - Implements to pass tests
-   - Output: `HANDOFF: tdd-guide -> code-reviewer`
+2.  **TDD Guide Agent**
+    -   Đọc bàn giao của planner
+    -   Viết kiểm thử trước
+    -   Triển khai để vượt qua kiểm thử
+    -   Đầu ra: `HANDOFF: tdd-guide -> code-reviewer`
 
-3. **Code Reviewer Agent**
-   - Reviews implementation
-   - Checks for issues
-   - Suggests improvements
-   - Output: `HANDOFF: code-reviewer -> security-reviewer`
+3.  **Code Reviewer Agent**
+    -   Đánh giá triển khai
+    -   Kiểm tra các vấn đề
+    -   Đề xuất cải tiến
+    -   Đầu ra: `HANDOFF: code-reviewer -> security-reviewer`
 
-4. **Security Reviewer Agent**
-   - Security audit
-   - Vulnerability check
-   - Final approval
-   - Output: Final Report
+4.  **Security Reviewer Agent**
+    -   Kiểm toán bảo mật
+    -   Kiểm tra lỗ hổng
+    -   Phê duyệt cuối cùng
+    -   Đầu ra: Báo cáo cuối cùng
 
-## Final Report Format
+## Định Dạng Báo Cáo Cuối Cùng
 
 ```
 ORCHESTRATION REPORT
@@ -107,35 +107,35 @@ Agents: planner -> tdd-guide -> code-reviewer -> security-reviewer
 
 SUMMARY
 -------
-[One paragraph summary]
+[Tóm tắt một đoạn văn]
 
 AGENT OUTPUTS
 -------------
-Planner: [summary]
-TDD Guide: [summary]
-Code Reviewer: [summary]
-Security Reviewer: [summary]
+Planner: [tóm tắt]
+TDD Guide: [tóm tắt]
+Code Reviewer: [tóm tắt]
+Security Reviewer: [tóm tắt]
 
 FILES CHANGED
 -------------
-[List all files modified]
+[Danh sách tất cả các tệp đã sửa đổi]
 
 TEST RESULTS
 ------------
-[Test pass/fail summary]
+[Tóm tắt pass/fail kiểm thử]
 
 SECURITY STATUS
 ---------------
-[Security findings]
+[Các phát hiện bảo mật]
 
 RECOMMENDATION
 --------------
 [SHIP / NEEDS WORK / BLOCKED]
 ```
 
-## Parallel Execution
+## Thực Thi Song Song
 
-For independent checks, run agents in parallel:
+Đối với các kiểm tra độc lập, chạy các agent song song:
 
 ```markdown
 ### Parallel Phase
@@ -148,25 +148,25 @@ Run simultaneously:
 Combine outputs into single report
 ```
 
-## Arguments
+## Tham Số
 
 $ARGUMENTS:
-- `feature <description>` - Full feature workflow
-- `bugfix <description>` - Bug fix workflow
-- `refactor <description>` - Refactoring workflow
-- `security <description>` - Security review workflow
-- `custom <agents> <description>` - Custom agent sequence
+- `feature <description>` - Quy trình tính năng đầy đủ
+- `bugfix <description>` - Quy trình sửa lỗi
+- `refactor <description>` - Quy trình tái cấu trúc
+- `security <description>` - Quy trình đánh giá bảo mật
+- `custom <agents> <description>` - Chuỗi agent tùy chỉnh
 
-## Custom Workflow Example
+## Ví Dụ Quy Trình Tùy Chỉnh
 
 ```
 /orchestrate custom "architect,tdd-guide,code-reviewer" "Redesign caching layer"
 ```
 
-## Tips
+## Mẹo
 
-1. **Start with planner** for complex features
-2. **Always include code-reviewer** before merge
-3. **Use security-reviewer** for auth/payment/PII
-4. **Keep handoffs concise** - focus on what next agent needs
-5. **Run verification** between agents if needed
+1.  **Bắt đầu với planner** cho các tính năng phức tạp
+2.  **Luôn bao gồm code-reviewer** trước khi merge
+3.  **Sử dụng security-reviewer** cho auth/payment/PII
+4.  **Giữ bàn giao ngắn gọn** - tập trung vào những gì agent tiếp theo cần
+5.  **Chạy xác minh** giữa các agent nếu cần
